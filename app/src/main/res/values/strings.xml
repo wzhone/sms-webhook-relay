@@ -1,0 +1,58 @@
+<resources>
+    <string name="app_name">SMS Relay</string>
+    <string name="permission_needed">Please grant SMS access permission to use this app.</string>
+    <string name="input_phone">66123456789</string>
+    <string name="input_url">https://example.com</string>
+    <string name="label_routing_params">Routing</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="btn_test">Test</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_on">Enabled</string>
+    <string name="btn_off">Disabled</string>
+    <string name="delete_record">Delete Record</string>
+    <string name="empty_list_title">No relay rules yet</string>
+    <string name="empty_list_message">Tap the add button in the top right to create your first rule.</string>
+    <string name="key_phones_preference" translatable="false">phones</string>
+    <string name="label_add_sender">Sender contains</string>
+    <string name="label_number_retries">Retries</string>
+    <string name="label_sender">Sender filter</string>
+    <string name="label_url">Webhook URL</string>
+    <string name="label_json_template">JSON payload template</string>
+    <string name="label_json_headers">Request headers</string>
+    <string name="label_sim_slot">SIM slot</string>
+    <string name="label_ignore_ssl">Ignore SSL/TLS certificate errors</string>
+    <string name="label_chunked_mode">Chunked mode (versus fixed length)</string>
+    <string name="hint_sender">Example: 1069, 95588, PAYPAL, or *</string>
+    <string name="sender_recommendation">Matches when the SMS sender contains this text. Use * to match all SMS messages</string>
+    <string name="json_template_recommendation" formatted="false">Available placeholders: %text%, %from%, %timestamp%, %sim%. Put string placeholders in quotes; timestamp can be unquoted</string>
+    <string name="error_empty_sender">Sender is empty</string>
+    <string name="error_empty_url">URL is empty</string>
+    <string name="error_wrong_url">Invalid URL</string>
+    <string name="error_wrong_json">The rendered payload is not a valid JSON object</string>
+    <string name="error_wrong_json_headers">Headers must be a JSON object, and all values must be strings</string>
+    <string name="error_wrong_retries_number">Must be greater than 0</string>
+    <string name="asterisk" translatable="false">*</string>
+    <string name="any">Any</string>
+    <string name="confirm_delete">Delete this record?</string>
+    <string name="menu_syslog">Logs</string>
+    <string name="menu_battery_optimization">Battery Optimization</string>
+    <string name="test_success">Test succeeded</string>
+    <string name="test_error">Test failed</string>
+    <string name="app_title">SMS Webhook Relay</string>
+    <string name="foreground_service_channel">SMS relay</string>
+    <string name="foreground_service_channel_description">Keep the SMS relay service running in the background</string>
+    <string name="foreground_service_title">SMS Webhook Relay is running</string>
+    <string name="foreground_service_text">Forwarded %1$d SMS messages since start</string>
+    <string name="foreground_service_started_at">Service started at: %1$s</string>
+    <string name="request_configuration">Request</string>
+    <string name="advanced_settings">Advanced</string>
+    <string name="add_configuration">Add Relay Rule</string>
+    <string name="edit_configuration">Edit Relay Rule</string>
+    <string name="content_description_add">Add rule</string>
+</resources>
