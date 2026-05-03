@@ -1,0 +1,86 @@
+apply plugin: 'com.android.application'
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { stream ->
+        localProperties.load(stream)
+    }
+}
+
+def releaseStoreFile = localProperties.getProperty('RELEASE_STORE_FILE')
+def releaseStorePassword = localProperties.getProperty('RELEASE_STORE_PASSWORD')
+def releaseKeyAlias = localProperties.getProperty('RELEASE_KEY_ALIAS')
+def releaseKeyPassword = localProperties.getProperty('RELEASE_KEY_PASSWORD')
+def hasReleaseSigningConfig = releaseStoreFile &&
+        releaseStorePassword &&
+        releaseKeyAlias &&
+        releaseKeyPassword
+
+android {
+    namespace 'one.wzh.smswebhookrelay'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "one.wzh.smswebhookrelay"
+        minSdkVersion 26
+        targetSdkVersion 35
+        versionCode 12
+        versionName "2.3.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigningConfig) {
+                storeFile file(releaseStoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigningConfig) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+}
+
+dependencies {
+    def work_version = "2.11.2"
+
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'androidx.navigation:navigation-fragment:2.9.8'
+    implementation 'androidx.navigation:navigation-ui:2.9.8'
+    implementation "androidx.work:work-runtime:$work_version"
+    implementation 'org.apache.commons:commons-text:1.15.0'
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.21.2'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.23.0'
+
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation "org.mockito:mockito-android:5.23.0"
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+    androidTestImplementation "androidx.work:work-testing:$work_version"
+}
